@@ -1,0 +1,84 @@
+<main class="container">
+  <h1>Task Manager</h1>
+  <ul>
+    @for (task of tasks; track task.id) {
+    <li>{{ task.title }}</li>
+    <li>{{ task.description }}</li>
+    <li>{{ task.priority }}</li>
+    <li>{{ task.deadline }}</li>
+    <li>{{ task.status }}</li>
+    <li>{{ task.assignee }}</li>
+    <li>{{ task.createdBy }}</li>
+    <li>{{ task.createdAt }}</li>
+    <li>{{ task.updatedAt }}</li>
+    }
+  </ul>
+<!--  <form (ngSubmit)="saveTask()" class="task-form">-->
+<!--    <input-->
+<!--      name="title"-->
+<!--      [(ngModel)]="form.title"-->
+<!--      placeholder="Task title"-->
+<!--      required-->
+<!--    />-->
+
+<!--    <input-->
+<!--      name="description"-->
+<!--      [(ngModel)]="form.description"-->
+<!--      placeholder="Description (optional)"-->
+<!--    />-->
+
+<!--    <label class="checkbox">-->
+<!--      <input name="completed" type="checkbox" [(ngModel)]="form.completed" />-->
+<!--      Completed-->
+<!--    </label>-->
+
+<!--    <div class="actions">-->
+<!--      <button type="submit" [disabled]="!form.title.trim()">-->
+<!--        {{ editingId === null ? 'Add task' : 'Save changes' }}-->
+<!--      </button>-->
+<!--      @if (editingId !== null) {-->
+<!--      <button type="button" class="secondary" (click)="cancelEdit()">-->
+<!--        Cancel-->
+<!--      </button>-->
+<!--      }-->
+<!--    </div>-->
+<!--  </form>-->
+
+  @if (error) {
+  <p class="error">{{ error }}</p>
+  }
+
+  @if (loading) {
+  <p>Loading tasks…</p>
+  } @else if (tasks.length === 0) {
+  <p>No tasks yet. Add one above.</p>
+  } @else {
+  <ul class="task-list">
+    @for (task of tasks; track task.id) {
+    <li>
+      <div>
+        <strong [class.TODO]="task.status">{{ task.title }}</strong>
+        @if (task.description) {
+        <p>{{ task.description }}</p>
+        }
+        <p>{{ task.priority }}</p>
+        <p>{{ task.deadline }}</p>
+        <p>{{ task.status }}</p>
+        <p>{{ task.assignee }}</p>
+        <p>{{ task.createdBy }}</p>
+        <p>{{ task.createdAt }}</p>
+        <p>{{ task.updatedAt }}</p>
+      </div>
+      <div class="actions">
+<!--        <button type="button" class="secondary" (click)="editTask(task)">-->
+<!--          Edit-->
+<!--        </button>-->
+        <button type="button" class="danger" (click)="removeTask(task.id)">
+          Delete
+        </button>
+      </div>
+    </li>
+    }
+  </ul>
+  }
+</main>
