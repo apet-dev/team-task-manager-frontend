@@ -1,61 +1,93 @@
-<main class="container">
-  <h1>Task Manager</h1>
-  <ul>
-    @for (task of tasks; track task.id) {
-    <li>{{ task.title }}</li>
-    <li>{{ task.description }}</li>
-    <li>{{ task.priority }}</li>
-    <li>{{ task.deadline }}</li>
-    <li>{{ task.status }}</li>
-    <li>{{ task.assignee }}</li>
-    <li>{{ task.createdBy }}</li>
-    <li>{{ task.createdAt }}</li>
-    <li>{{ task.updatedAt }}</li>
-    }
-  </ul>
-  <form (ngSubmit)="saveTask()" class="task-form">
+<main class="page">
+  <header class="topbar">
+    <div>
+      <p class="eyebrow">TASK WORKSPACE</p>
+      <h1>My tasks</h1>
+      <p class="subtitle">A clear view of what’s done and what’s next.</p>
+    </div>
+
+    <div class="task-count">
+      <span>{{ tasks.length }}</span>
+      <small>total tasks</small>
+    </div>
+  </header>
+
+  <form class="task-form" (ngSubmit)="saveTask()">
+
     <input
       name="title"
       [(ngModel)]="form.title"
-      placeholder="Task title"
+      placeholder="Title"
       required
     />
+
+    @if (submitted) {
+    <p class="validation-message">Title field is required.</p>
+    }
 
     <input
       name="description"
       [(ngModel)]="form.description"
-      placeholder="Description (optional)"
+      placeholder="Description"
+      required
     />
 
-    <input
-      name="priority"
-      [(ngModel)]="form.priority"
-      placeholder="Priority"
-    />
+    @if (submitted) {
+      <p class="validation-message">Description field is required.</p>
+    }
+
+    <select name="priority" [(ngModel)]="form.priority">
+      <option value="LOW" selected>LOW</option>
+      <option value="MEDIUM">MEDIUM</option>
+      <option value="HIGH">HIGH</option>
+    </select>
 
     <input
       name="deadline"
+      type="date"
       [(ngModel)]="form.deadline"
       placeholder="Deadline"
+      required
     />
+
+    @if (submitted) {
+      <p class="validation-message">Deadline field is required.</p>
+    }
+
+    <select name="status" [(ngModel)]="form.status">
+      <option value="TODO" selected>TODO</option>
+      <option value="IN_PROGRESS">IN_PROGRESS</option>
+      <option value="BLOCKED">BLOCKED</option>
+      <option value="DONE">DONE</option>
+    </select>
 
     <input
       name="assignee"
       [(ngModel)]="form.assignee"
       placeholder="Assignee"
+      required
     />
+
+    @if (submitted) {
+      <p class="validation-message">Assignee field is required.</p>
+    }
 
     <input
       name="createdBy"
       [(ngModel)]="form.createdBy"
       placeholder="Created By"
+      required
     />
 
+    @if (submitted) {
+      <p class="validation-message">Created By field is required.</p>
+    }
 
     <div class="actions">
       <button type="submit" [disabled]="!form.title.trim()">
-        {{ editingId === null ? 'Add task' : 'Save changes' }}
+        {{ editingId === null ? 'Create task' : 'Save changes' }}
       </button>
+
       @if (editingId !== null) {
       <button type="button" class="secondary" (click)="cancelEdit()">
         Cancel
@@ -65,40 +97,46 @@
   </form>
 
   @if (error) {
-  <p class="error">{{ error }}</p>
+  <div class="error-banner">{{ error }}</div>
   }
 
   @if (loading) {
-  <p>Loading tasks…</p>
+  <section class="empty-state">
+    <p>Loading your tasks…</p>
+  </section>
   } @else if (tasks.length === 0) {
-  <p>No tasks yet. Add one above.</p>
+  <section class="empty-state">
+    <div class="empty-icon">✓</div>
+    <h2>No tasks yet</h2>
+    <p>Your tasks will appear here when they’re available.</p>
+  </section>
   } @else {
-  <ul class="task-list">
+  <section class="task-list">
     @for (task of tasks; track task.id) {
-    <li>
-      <div>
-        <strong [class.TODO]="task.status">{{ task.title }}</strong>
-        @if (task.description) {
-        <p>{{ task.description }}</p>
-        }
-        <p>{{ task.priority }}</p>
-        <p>{{ task.deadline }}</p>
+    <article class="task-card">
+      <div class="task-mark" [class.DONE]="task.status">
+        @if (task.status === 'DONE') { ✓ } @else { ○ }
+      </div>
+
+      <div class="task-info">
+        <h2 [class.TODO]="task.status">{{ task.title }}</h2>
         <p>{{ task.status }}</p>
-        <p>{{ task.assignee }}</p>
-        <p>{{ task.createdBy }}</p>
-        <p>{{ task.createdAt }}</p>
-        <p>{{ task.updatedAt }}</p>
+        <p>{{ task.priority }}</p>
+        <p>Due: <span>{{ task.deadline }}</span></p>
+        <p>Assignee: <span>{{ task.assignee }}</span></p>
+        <p>Created By: <span>{{ task.createdBy }}</span></p>
+        <div class="actions">
+          <button type="button" class="secondary" (click)="editTask(task)">
+            Edit
+          </button>
+          <button type="button" class="danger" (click)="removeTask(task.id)">
+            Delete
+          </button>
+        </div>
       </div>
-      <div class="actions">
-        <button type="button" class="secondary" (click)="editTask(task)">
-          Edit
-        </button>
-        <button type="button" class="danger" (click)="removeTask(task.id)">
-          Delete
-        </button>
-      </div>
-    </li>
+
+    </article>
     }
-  </ul>
+  </section>
   }
 </main>
