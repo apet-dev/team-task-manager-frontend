@@ -1,8 +1,9 @@
 import { Component, OnInit, inject } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { Task, TaskPayload } from '../models/task';
+import { CreateTask, CreateTaskPayload } from '../models/create-task';
+import { UpdateTask, UpdateTaskPayload } from '../models/update-task';
 import { TaskService } from './task.service';
-// , CreateTask, CreateTaskPayload, UpdateTask, UpdateTaskPayload
 
 @Component({
   selector: 'app-task',
@@ -20,8 +21,10 @@ private readonly taskService = inject(TaskService);
 tasks: Task[] = [];
 loading = false;
 error = '';
+submitted = false;
 editingId: number | null = null;
 form: TaskPayload = this.emptyForm();
+updateForm: UpdateTaskPayload = this.emptyForm();
 
 ngOnInit(): void {
   console.log('ngOnInit loadTasks:');
@@ -33,13 +36,14 @@ loadTasks(): void {
   this.loading = true;
   console.log('loadTasks:', this.loading);
   this.error = '';
+  this.submitted = false;
 
   this.taskService.list().subscribe({
       next: (tasks) => {
       console.log('Tasks loaded:', tasks);
       this.tasks = tasks;
       this.loading = false;
-},
+  },
   error: (err) => {
   this.error = 'Could not load tasks. Check that the API is running.';
   console.error('Task API error details:', {
@@ -54,43 +58,59 @@ loadTasks(): void {
   });
 }
 
-// saveTask(): void {
-//  const payload: CreateTaskPayload = {
-//    title: this.form.title.trim(),
-//    description: this.form.description?.trim() || '',
-//    status: this.form.status,
-//  };
-//
-//  const request = this.editingId === null
-//    ? this.taskService.create(payload)
-//    : this.taskService.update(this.editingId, payload);
-//
-//  request.subscribe({
-//    next: () => {
-//      this.cancelEdit();
-//      this.loadTasks();
-//    },
-//    error: () => {
-//      this.error = 'Could not save the task.';
-//    },
-//  });
-// }
+saveTask(): void {
+  this.submitted = true;
+  const createPayload: CreateTaskPayload = {
+    title: this.form.title.trim(),
+    description: this.form.description?.trim() || '',
+    priority: this.form.priority.trim(),
+    deadline: this.form.deadline + 'T00:00:00.000001Z',
+    assignee: this.form.assignee.trim(),
+    createdBy: this.form.createdBy.trim(),
+  };
 
-// editTask(task: UpdateTask): void {
-//   this.editingId = task.id;
-//   this.form = {
-//    title: task.title,
-//    description: task.description ?? '',
-//    priority: task.priority,
-//    deadline: task.deadline,
-//    assignee: task.assignee,
-//    createdBy: task.createdBy,
-//   };
-// }
+  const updatePayload: UpdateTaskPayload = {
+   title: this.form.title.trim(),
+   description: this.form.description?.trim() || '',
+   priority: this.form.priority.trim(),
+   deadline: this.form.deadline + 'T00:00:00.000001Z',
+   status: this.form.status,
+   assignee: this.form.assignee.trim(),
+   createdBy: this.form.createdBy.trim(),
+  };
+
+  const request = this.editingId === null
+   ? this.taskService.create(createPayload)
+   : this.taskService.update(this.editingId, updatePayload);
+
+  request.subscribe({
+   next: () => {
+     this.cancelEdit();
+     this.loadTasks();
+   },
+   error: () => {
+     this.error = 'Could not save the task.';
+   },
+  });
+
+}
+
+editTask(task: UpdateTask): void {
+  this.editingId = task.id;
+  this.updateForm = {
+    title: task.title,
+    description: task.description ?? '',
+    priority: task.priority,
+    deadline: task.deadline,
+    status: task.status,
+    assignee: task.assignee,
+    createdBy: task.createdBy,
+  };
+ this.submitted = true;
+}
 
 removeTask(id: number): void {
   if (!confirm('Delete this task?')) return;
-
   this.taskService.delete(id).subscribe({
    next: () => this.loadTasks(),
    error: () => {
@@ -102,10 +122,11 @@ removeTask(id: number): void {
 cancelEdit(): void {
   this.editingId = null;
   this.form = this.emptyForm();
+  this.submitted = false;
 }
 
 private emptyForm(): TaskPayload {
-  return { title: '', description: '', priority: '', deadline: '', status:' ', assignee: '', createdBy: '', createdAt: '', updatedAt: '' };
+  return { title: '', description: '', priority: 'LOW', deadline: '', status:'TODO', assignee: '', createdBy: '', createdAt: '', updatedAt: '' };
 }
 
 }
