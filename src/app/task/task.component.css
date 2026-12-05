@@ -1,0 +1,15 @@
+:host { display: block; font-family: system-ui, sans-serif; color: #202124; }
+    .container { max-width: 680px; margin: 40px auto; padding: 0 20px; }
+    .task-form, .task-list li { display: grid; gap: 12px; }
+    input:not([type="checkbox"]) { padding: 10px; border: 1px solid #ccc; border-radius: 6px; }
+    .checkbox { display: flex; gap: 8px; align-items: center; }
+    .actions { display: flex; gap: 8px; }
+    button { padding: 8px 12px; border: 0; border-radius: 6px; cursor: pointer; background: #2563eb; color: white; }
+    button:disabled { opacity: .5; cursor: not-allowed; }
+    button.secondary { background: #64748b; }
+    button.danger { background: #dc2626; }
+    .task-list { list-style: none; padding: 0; margin-top: 24px; }
+    .task-list li { grid-template-columns: 1fr auto; align-items: center; padding: 16px 0; border-bottom: 1px solid #ddd; }
+    .task-list p { margin: 6px 0; }
+    .done { text-decoration: line-through; color: #64748b; }
+    .error { color: #b91c1c; }
