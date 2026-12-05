@@ -13,36 +13,56 @@
     <li>{{ task.updatedAt }}</li>
     }
   </ul>
-<!--  <form (ngSubmit)="saveTask()" class="task-form">-->
-<!--    <input-->
-<!--      name="title"-->
-<!--      [(ngModel)]="form.title"-->
-<!--      placeholder="Task title"-->
-<!--      required-->
-<!--    />-->
+  <form (ngSubmit)="saveTask()" class="task-form">
+    <input
+      name="title"
+      [(ngModel)]="form.title"
+      placeholder="Task title"
+      required
+    />
 
-<!--    <input-->
-<!--      name="description"-->
-<!--      [(ngModel)]="form.description"-->
-<!--      placeholder="Description (optional)"-->
-<!--    />-->
+    <input
+      name="description"
+      [(ngModel)]="form.description"
+      placeholder="Description (optional)"
+    />
 
-<!--    <label class="checkbox">-->
-<!--      <input name="completed" type="checkbox" [(ngModel)]="form.completed" />-->
-<!--      Completed-->
-<!--    </label>-->
+    <input
+      name="priority"
+      [(ngModel)]="form.priority"
+      placeholder="Priority"
+    />
 
-<!--    <div class="actions">-->
-<!--      <button type="submit" [disabled]="!form.title.trim()">-->
-<!--        {{ editingId === null ? 'Add task' : 'Save changes' }}-->
-<!--      </button>-->
-<!--      @if (editingId !== null) {-->
-<!--      <button type="button" class="secondary" (click)="cancelEdit()">-->
-<!--        Cancel-->
-<!--      </button>-->
-<!--      }-->
-<!--    </div>-->
-<!--  </form>-->
+    <input
+      name="deadline"
+      [(ngModel)]="form.deadline"
+      placeholder="Deadline"
+    />
+
+    <input
+      name="assignee"
+      [(ngModel)]="form.assignee"
+      placeholder="Assignee"
+    />
+
+    <input
+      name="createdBy"
+      [(ngModel)]="form.createdBy"
+      placeholder="Created By"
+    />
+
+
+    <div class="actions">
+      <button type="submit" [disabled]="!form.title.trim()">
+        {{ editingId === null ? 'Add task' : 'Save changes' }}
+      </button>
+      @if (editingId !== null) {
+      <button type="button" class="secondary" (click)="cancelEdit()">
+        Cancel
+      </button>
+      }
+    </div>
+  </form>
 
   @if (error) {
   <p class="error">{{ error }}</p>
@@ -70,9 +90,9 @@
         <p>{{ task.updatedAt }}</p>
       </div>
       <div class="actions">
-<!--        <button type="button" class="secondary" (click)="editTask(task)">-->
-<!--          Edit-->
-<!--        </button>-->
+        <button type="button" class="secondary" (click)="editTask(task)">
+          Edit
+        </button>
         <button type="button" class="danger" (click)="removeTask(task.id)">
           Delete
         </button>
