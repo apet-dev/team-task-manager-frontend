@@ -18,6 +18,7 @@ export class TaskComponent implements OnInit {
   }
 private readonly taskService = inject(TaskService);
 
+showLogin = false;
 tasks: Task[] = [];
 loading = false;
 error = '';
@@ -45,7 +46,7 @@ loadTasks(): void {
       this.loading = false;
   },
   error: (err) => {
-  this.error = 'Could not load tasks. Check that the API is running.';
+  this.error = 'Could not load tasks.';
   console.error('Task API error details:', {
       status: err.status,
       message: err.message,
