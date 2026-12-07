@@ -38,91 +38,108 @@
     </div>
   </header>
 
+  <button (click)="createTask = true">New Task</button>
 
+  @if (createTask) {
+    <div class="backdrop" (click)="createTask = false">
+      <section
+        class="modal"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="create-task-form"
+        (click)="$event.stopPropagation()">
 
-  <form class="task-form" (ngSubmit)="saveTask()">
+        <button class="close" aria-label="Close" (click)="createTask = false">
+          &times;
+        </button>
 
-    <input
-      name="title"
-      [(ngModel)]="form.title"
-      placeholder="Title"
-      required
-    />
+        <form id="create-task-form" class="form-field" (ngSubmit)="saveTask()">
 
-    @if (submitted) {
-      <p class="validation-message">Title field is required.</p>
-    }
+          <input
+            name="title"
+            [(ngModel)]="form.title"
+            placeholder="Title"
+            required
+          />
 
-    <input
-      name="description"
-      [(ngModel)]="form.description"
-      placeholder="Description"
-      required
-    />
+          @if (submitted) {
+            <p class="validation-message">Title field is required.</p>
+          }
 
-    @if (submitted) {
-      <p class="validation-message">Description field is required.</p>
-    }
+          <input
+            name="description"
+            [(ngModel)]="form.description"
+            placeholder="Description"
+            required
+          />
 
-    <select name="priority" [(ngModel)]="form.priority">
-      <option value="LOW" selected>LOW</option>
-      <option value="MEDIUM">MEDIUM</option>
-      <option value="HIGH">HIGH</option>
-    </select>
+          @if (submitted) {
+            <p class="validation-message">Description field is required.</p>
+          }
 
-    <input
-      name="deadline"
-      type="date"
-      [(ngModel)]="form.deadline"
-      placeholder="Deadline"
-      required
-    />
+          <select name="priority" [(ngModel)]="form.priority">
+            <option value="LOW" selected>LOW</option>
+            <option value="MEDIUM">MEDIUM</option>
+            <option value="HIGH">HIGH</option>
+          </select>
 
-    @if (submitted) {
-      <p class="validation-message">Deadline field is required.</p>
-    }
+          <input
+            name="deadline"
+            type="date"
+            [(ngModel)]="form.deadline"
+            placeholder="Deadline"
+            required
+          />
 
-    <select name="status" [(ngModel)]="form.status">
-      <option value="TODO" selected>TODO</option>
-      <option value="IN_PROGRESS">IN_PROGRESS</option>
-      <option value="BLOCKED">BLOCKED</option>
-      <option value="DONE">DONE</option>
-    </select>
+          @if (submitted) {
+            <p class="validation-message">Deadline field is required.</p>
+          }
 
-    <input
-      name="assignee"
-      [(ngModel)]="form.assignee"
-      placeholder="Assignee"
-      required
-    />
+          <select name="status" [(ngModel)]="form.status">
+            <option value="TODO" selected>TODO</option>
+            <option value="IN_PROGRESS">IN_PROGRESS</option>
+            <option value="BLOCKED">BLOCKED</option>
+            <option value="DONE">DONE</option>
+          </select>
 
-    @if (submitted) {
-      <p class="validation-message">Assignee field is required.</p>
-    }
+          <input
+            name="assignee"
+            [(ngModel)]="form.assignee"
+            placeholder="Assignee"
+            required
+          />
 
-    <input
-      name="createdBy"
-      [(ngModel)]="form.createdBy"
-      placeholder="Created By"
-      required
-    />
+          @if (submitted) {
+            <p class="validation-message">Assignee field is required.</p>
+          }
 
-    @if (submitted) {
-      <p class="validation-message">Created By field is required.</p>
-    }
+          <input
+            name="createdBy"
+            [(ngModel)]="form.createdBy"
+            placeholder="Created By"
+            required
+          />
 
-    <div class="actions">
-      <button type="submit" [disabled]="!form.title.trim()">
-        {{ editingId === null ? 'Create task' : 'Save changes' }}
-      </button>
+<!--          @if (submitted) {-->
+<!--            <p class="validation-message">Created By field is required.</p>-->
+<!--          }-->
 
-      @if (editingId !== null) {
-      <button type="button" class="secondary" (click)="cancelEdit()">
-        Cancel
-      </button>
-      }
+          <div class="actions">
+            <button type="submit" [disabled]="!form.title.trim()">
+              {{ editingId === null ? 'Create' : 'Update' }}
+            </button>
+
+            @if (editingId !== null) {
+            <button type="button" class="secondary" (click)="cancelEdit()">
+              Cancel
+            </button>
+            }
+          </div>
+        </form>
+      </section>
     </div>
-  </form>
+  }
+
 
   @if (error) {
   <div class="error-banner">{{ error }}</div>
