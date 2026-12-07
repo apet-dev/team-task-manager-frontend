@@ -22,6 +22,7 @@ showLogin = false;
 tasks: Task[] = [];
 loading = false;
 error = '';
+createTask = false;
 submitted = false;
 editingId: number | null = null;
 form: TaskPayload = this.emptyForm();
@@ -46,7 +47,7 @@ loadTasks(): void {
       this.loading = false;
   },
   error: (err) => {
-  this.error = 'Could not load tasks.';
+  this.error = 'No tasks are available at the moment.';
   console.error('Task API error details:', {
       status: err.status,
       message: err.message,
