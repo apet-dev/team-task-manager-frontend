@@ -2,8 +2,7 @@ import { Injectable, inject } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
 import { Task, TaskPayload } from '../models/task';
-import { CreateTask, CreateTaskPayload } from '../models/create-task';
-import { UpdateTask, UpdateTaskPayload } from '../models/update-task';
+import { SaveTask, SaveTaskPayload } from '../models/save-task';
 
 @Injectable({ providedIn: 'root' })
 export class TaskService {
@@ -14,12 +13,12 @@ export class TaskService {
     return this.http.get<Task[]>(this.apiUrl);
   }
 
-  create(task: CreateTaskPayload): Observable<CreateTask> {
-    return this.http.post<CreateTask>(this.apiUrl, task);
+  create(task: SaveTaskPayload): Observable<SaveTask> {
+    return this.http.post<SaveTask>(this.apiUrl, task);
   }
 
-  update(id: number, task: UpdateTaskPayload): Observable<UpdateTask> {
-    return this.http.put<UpdateTask>(`${this.apiUrl}/${id}`, task);
+  update(id: number, task: SaveTaskPayload): Observable<SaveTask> {
+    return this.http.put<SaveTask>(`${this.apiUrl}/${id}`, task);
   }
 
   delete(id: number): Observable<void> {
