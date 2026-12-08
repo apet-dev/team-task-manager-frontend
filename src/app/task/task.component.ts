@@ -21,7 +21,7 @@ export class TaskComponent implements OnInit {
   private readonly taskService = inject(TaskService);
 
   username = '';
-  showLogin = false;
+  authenticated = false;
   tasks: Task[] = [];
   loading = false;
   error = '';
@@ -34,12 +34,13 @@ export class TaskComponent implements OnInit {
 
   async ngOnInit(): Promise<void> {
     await this.auth.init();
-    console.log('Authenticated:', this.auth.isAuthenticated());
-    console.log('Username:', this.auth.getUsername());
-    console.log('ngOnInit loadTasks:');
     if (this.auth.isAuthenticated()) {
+      console.log('Authenticated:', this.auth.isAuthenticated());
+      this.authenticated = true;
       this.username = this.auth.getUsername() ?? '';
       this.loadTasks();
+    } else {
+      this.continueToSignIn();
     }
   }
 
@@ -108,6 +109,7 @@ export class TaskComponent implements OnInit {
 
   async logout() {
     await this.auth.logout();
+    this.authenticated = false;
   }
 
   cancelEdit(): void {

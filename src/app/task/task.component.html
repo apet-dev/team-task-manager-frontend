@@ -1,29 +1,9 @@
+
+@if (authenticated) {
+
 <main class="page">
 
-  <button (click)="showLogin = true">Log in</button>
   <button (click)="logout()">Log out</button>
-
-  @if (showLogin) {
-
-  <div class="backdrop" (click)="showLogin = false">
-    <section
-      class="modal"
-      role="dialog"
-      aria-modal="true"
-      aria-labelledby="login-title"
-      (click)="$event.stopPropagation()">
-
-      <button class="close" aria-label="Close" (click)="showLogin = false">
-        &times;
-      </button>
-
-      <h2 id="login-title">Welcome</h2>
-      <p>Sign in to access your tasks.</p>
-      <button type="button" (click)="continueToSignIn()">Sign In</button>
-    </section>
-  </div>
-
-  }
 
   <header class="topbar">
     <div>
@@ -162,5 +142,9 @@
     </article>
     }
   </section>
+
   }
+
 </main>
+
+}
