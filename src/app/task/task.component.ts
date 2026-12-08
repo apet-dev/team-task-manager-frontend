@@ -51,22 +51,21 @@ export class TaskComponent implements OnInit {
   async loadTasks() {
     console.log('loadTasks:');
     this.loading = true;
-    console.log('loadTasks:', this.loading);
     this.error = '';
     this.submitted = false;
     this.tasks = await this.taskService.getAll();
     this.loading = false;
   }
 
-  async saveTask() {
-
+  async saveTask(): Promise<void> {
+    console.log('saveTask:');
     this.submitted = true;
 
     const savePayload: SaveTaskPayload = {
     title: this.activeForm.title.trim(),
     description: this.activeForm.description?.trim() || '',
     priority: this.activeForm.priority.trim(),
-    deadline: this.activeForm.deadline  ? `${this.activeForm.deadline}T59:59:59.000001Z` : '',
+    deadline: this.activeForm.deadline  ? `${this.activeForm.deadline}T23:59:59.000001Z` : '',
     status: this.activeForm.status,
     assignee: this.activeForm.assignee.trim(),
     createdBy: this.activeForm.createdBy.trim(),
@@ -78,12 +77,12 @@ export class TaskComponent implements OnInit {
       await this.taskService.create(savePayload);
     }
 
-    this.popupForm = false;
     await this.loadTasks();
     this.cancelEdit();
   }
 
-  editTask(task: SaveTask) {
+  editTask(task: SaveTask): void{
+    console.log('editTask:');
     this.popupForm = true;
     this.editTaskForm = true;
     this.editingId = task.id;
@@ -107,7 +106,12 @@ export class TaskComponent implements OnInit {
     }
   }
 
+  async logout() {
+    await this.auth.logout();
+  }
+
   cancelEdit(): void {
+    this.popupForm = false;
     this.editingId = null;
     this.submitted = false;
     this.activeForm = this.emptyForm();
