@@ -18,7 +18,7 @@
 
       <h2 id="login-title">Welcome</h2>
       <p>Sign in to access your tasks.</p>
-      <button>Continue to sign in</button>
+      <button type="button" (click)="continueToSignIn()">Sign In</button>
     </section>
   </div>
 
@@ -26,8 +26,9 @@
 
   <header class="topbar">
     <div>
-      <p class="eyebrow">TASK WORKSPACE</p>
-      <h1>My tasks</h1>
+      <h2 class="eyebrow">TASK WORKSPACE</h2>
+      <p>Signed in as: <b>{{ username }}</b></p>
+      <h3>My tasks</h3>
       <p class="subtitle">A clear view of what’s done and what’s next.</p>
     </div>
 
