@@ -66,7 +66,7 @@ export class TaskComponent implements OnInit {
     title: this.activeForm.title.trim(),
     description: this.activeForm.description?.trim() || '',
     priority: this.activeForm.priority.trim(),
-    deadline: this.activeForm.deadline  ? `${this.activeForm.deadline}T00:00:00.000001Z` : '',
+    deadline: this.activeForm.deadline  ? `${this.activeForm.deadline}T59:59:59.000001Z` : '',
     status: this.activeForm.status,
     assignee: this.activeForm.assignee.trim(),
     createdBy: this.activeForm.createdBy.trim(),
