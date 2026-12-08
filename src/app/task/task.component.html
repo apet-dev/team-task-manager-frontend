@@ -1,6 +1,5 @@
 <main class="page">
 
-
   <button (click)="showLogin = true">Log in</button>
 
   @if (showLogin) {
@@ -38,10 +37,10 @@
     </div>
   </header>
 
-  <button (click)="createTask = true">New Task</button>
+  <button (click)="popupForm = true">New Task</button>
 
-  @if (createTask) {
-    <div class="backdrop" (click)="createTask = false">
+  @if (popupForm) {
+    <div class="backdrop" (click)="createTaskForm = false">
       <section
         class="modal"
         role="dialog"
@@ -49,7 +48,7 @@
         aria-labelledby="create-task-form"
         (click)="$event.stopPropagation()">
 
-        <button class="close" aria-label="Close" (click)="createTask = false">
+        <button class="close" aria-label="Close" (click)="popupForm = false">
           &times;
         </button>
 
@@ -57,45 +56,33 @@
 
           <input
             name="title"
-            [(ngModel)]="form.title"
+            [(ngModel)]="activeForm.title"
             placeholder="Title"
             required
           />
 
-          @if (submitted) {
-            <p class="validation-message">Title field is required.</p>
-          }
-
           <input
             name="description"
-            [(ngModel)]="form.description"
+            [(ngModel)]="activeForm.description"
             placeholder="Description"
             required
           />
 
-          @if (submitted) {
-            <p class="validation-message">Description field is required.</p>
-          }
-
-          <select name="priority" [(ngModel)]="form.priority">
+          <select name="priority" [(ngModel)]="activeForm.priority">
             <option value="LOW" selected>LOW</option>
             <option value="MEDIUM">MEDIUM</option>
             <option value="HIGH">HIGH</option>
           </select>
-
+          <p>Due: <span>{{ activeForm.deadline }}</span></p>
           <input
             name="deadline"
             type="date"
-            [(ngModel)]="form.deadline"
+            [(ngModel)]="activeForm.deadline"
             placeholder="Deadline"
             required
           />
 
-          @if (submitted) {
-            <p class="validation-message">Deadline field is required.</p>
-          }
-
-          <select name="status" [(ngModel)]="form.status">
+          <select name="status" [(ngModel)]="activeForm.status">
             <option value="TODO" selected>TODO</option>
             <option value="IN_PROGRESS">IN_PROGRESS</option>
             <option value="BLOCKED">BLOCKED</option>
@@ -104,36 +91,23 @@
 
           <input
             name="assignee"
-            [(ngModel)]="form.assignee"
+            [(ngModel)]="activeForm.assignee"
             placeholder="Assignee"
             required
           />
 
-          @if (submitted) {
-            <p class="validation-message">Assignee field is required.</p>
-          }
-
           <input
             name="createdBy"
-            [(ngModel)]="form.createdBy"
+            [(ngModel)]="activeForm.createdBy"
             placeholder="Created By"
             required
           />
 
-<!--          @if (submitted) {-->
-<!--            <p class="validation-message">Created By field is required.</p>-->
-<!--          }-->
-
           <div class="actions">
-            <button type="submit" [disabled]="!form.title.trim()">
-              {{ editingId === null ? 'Create' : 'Update' }}
+            <button type="submit" [disabled]="!activeForm.title.trim()">
+              Save
             </button>
 
-            @if (editingId !== null) {
-            <button type="button" class="secondary" (click)="cancelEdit()">
-              Cancel
-            </button>
-            }
           </div>
         </form>
       </section>
