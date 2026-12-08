@@ -137,6 +137,7 @@ button {
   font: inherit;
   cursor: pointer;
   margin-bottom: 12px;
+  margin-right: 12px;
 }
 
 button:disabled {
