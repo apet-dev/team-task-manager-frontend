@@ -11,7 +11,7 @@ export class AuthService {
     clientId: 'team-task-client'
   });
 
- constructor(@Inject(PLATFORM_ID) private platformId: object) {}
+ constructor(@Inject(PLATFORM_ID) private platformId: object ) {}
 
   async init(): Promise<void> {
     if (!isPlatformBrowser(this.platformId)) return;
@@ -35,6 +35,9 @@ export class AuthService {
   }
 
   login(): Promise<void> {
+    if (!isPlatformBrowser(this.platformId)) {
+      return Promise.resolve();
+    }
     return this.keycloak.login({
       redirectUri: window.location.origin,
     });
