@@ -1,6 +1,7 @@
 <main class="page">
 
   <button (click)="showLogin = true">Log in</button>
+  <button (click)="logout()">Log out</button>
 
   @if (showLogin) {
 
@@ -49,7 +50,7 @@
         aria-labelledby="create-task-form"
         (click)="$event.stopPropagation()">
 
-        <button class="close" aria-label="Close" (click)="popupForm = false">
+        <button class="close" aria-label="Close" (click)="cancelEdit()">
           &times;
         </button>
 
@@ -74,7 +75,7 @@
             <option value="MEDIUM">MEDIUM</option>
             <option value="HIGH">HIGH</option>
           </select>
-          <p>Due: <span>{{ activeForm.deadline }}</span></p>
+
           <input
             name="deadline"
             type="date"
@@ -105,10 +106,13 @@
           />
 
           <div class="actions">
-            <button type="submit" [disabled]="!activeForm.title.trim()">
+            <button type="submit" [disabled]="!activeForm.title.trim()
+            || !activeForm.description?.trim()
+            || !activeForm.deadline
+            || !activeForm.assignee.trim()
+            || !activeForm.createdBy.trim()">
               Save
             </button>
-
           </div>
         </form>
       </section>
