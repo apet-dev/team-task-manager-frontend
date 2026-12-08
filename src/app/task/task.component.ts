@@ -1,8 +1,7 @@
 import { Component, OnInit, inject } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { Task, TaskPayload } from '../models/task';
-import { CreateTask, CreateTaskPayload } from '../models/create-task';
-import { UpdateTask, UpdateTaskPayload } from '../models/update-task';
+import { SaveTask, SaveTaskPayload } from '../models/save-task';
 import { TaskService } from './task.service';
 
 @Component({
@@ -22,11 +21,12 @@ showLogin = false;
 tasks: Task[] = [];
 loading = false;
 error = '';
-createTask = false;
+popupForm = false;
+createTaskForm = false;
 submitted = false;
+editTaskForm = false;
 editingId: number | null = null;
-form: TaskPayload = this.emptyForm();
-updateForm: UpdateTaskPayload = this.emptyForm();
+activeForm: SaveTaskPayload = this.emptyForm();
 
 ngOnInit(): void {
   console.log('ngOnInit loadTasks:');
@@ -61,29 +61,23 @@ loadTasks(): void {
 }
 
 saveTask(): void {
+
   this.submitted = true;
-  const createPayload: CreateTaskPayload = {
-    title: this.form.title.trim(),
-    description: this.form.description?.trim() || '',
-    priority: this.form.priority.trim(),
-    deadline: this.form.deadline + 'T00:00:00.000001Z',
-    assignee: this.form.assignee.trim(),
-    createdBy: this.form.createdBy.trim(),
+
+  const savePayload: SaveTaskPayload = {
+  title: this.activeForm.title.trim(),
+  description: this.activeForm.description?.trim() || '',
+  priority: this.activeForm.priority.trim(),
+  deadline: this.activeForm.deadline  ? `${this.activeForm.deadline}T00:00:00.000001Z` : '',
+  status: this.activeForm.status,
+  assignee: this.activeForm.assignee.trim(),
+  createdBy: this.activeForm.createdBy.trim(),
   };
 
-  const updatePayload: UpdateTaskPayload = {
-   title: this.form.title.trim(),
-   description: this.form.description?.trim() || '',
-   priority: this.form.priority.trim(),
-   deadline: this.form.deadline + 'T00:00:00.000001Z',
-   status: this.form.status,
-   assignee: this.form.assignee.trim(),
-   createdBy: this.form.createdBy.trim(),
-  };
 
   const request = this.editingId === null
-   ? this.taskService.create(createPayload)
-   : this.taskService.update(this.editingId, updatePayload);
+   ? this.taskService.create(savePayload)
+   : this.taskService.update(this.editingId, savePayload);
 
   request.subscribe({
    next: () => {
@@ -97,13 +91,15 @@ saveTask(): void {
 
 }
 
-editTask(task: UpdateTask): void {
+editTask(task: SaveTask): void {
+  this.popupForm = true;
+  this.editTaskForm = true;
   this.editingId = task.id;
-  this.updateForm = {
+  this.activeForm = {
     title: task.title,
-    description: task.description ?? '',
+    description: task.description,
     priority: task.priority,
-    deadline: task.deadline,
+    deadline: task.deadline.slice(0, 10),
     status: task.status,
     assignee: task.assignee,
     createdBy: task.createdBy,
@@ -123,7 +119,7 @@ removeTask(id: number): void {
 
 cancelEdit(): void {
   this.editingId = null;
-  this.form = this.emptyForm();
+  this.activeForm = this.emptyForm();
   this.submitted = false;
 }
 
