@@ -1,5 +1,5 @@
 export interface SaveTask {
-    id: number;
+    id: string;
     title: string;
     description?: string;
     priority: string;
