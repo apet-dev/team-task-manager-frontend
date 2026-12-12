@@ -38,6 +38,7 @@ export class TaskComponent implements OnInit {
       console.log('Authenticated:', this.auth.isAuthenticated());
       this.authenticated = true;
       this.username = this.auth.getUsername() ?? '';
+      console.log('username:', this.username);
       this.loadTasks();
     } else {
       this.continueToSignIn();
